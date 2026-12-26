@@ -1,0 +1,29 @@
+# Netlify configuration for RepoPilot AI v2.0 (Frontend Build)
+# Note: Deploy the Express backend (server/) on a Node.js host (Render/Railway/Fly.io)
+# and proxy /api/* to it, or serve both dist/ and /api/* from a single Node host with `npm start`.
+
+[build]
+  command = "npm run build:client"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# SPA fallback for client-side routes
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
